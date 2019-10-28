@@ -11,4 +11,5 @@ Things I'm trying:
 * isolcpu
 * huageapge
 * numa span
-* network passthrough
+* network passthrough vs. bridge
+* ACS override enable/disable
