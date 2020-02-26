@@ -148,3 +148,90 @@ sudo nano /etc/modprobe.d/vfio.conf
 
 sudo update-initramfs -u -k all
 
+
+
+10de:1e07,10de:10f7,10de:1ad6,10de:1ad7
+sudo nano /etc/modules
+
+
+lspci -n -s 0000:00:07.1
+
+
+virsh nodedev-dumpxml pci_0000_00_07_1
+
+dmesg | egrep -i 'ivrs|ivh|amd-vi|mmu'
+
+
+qemu-system-x86_64 -machine help
+kvm -M ?
+
+readlink -f /sys/bus/usb/devices/usb*
+
+echo 7550 > /sys/devices/system/node/node0/hugepages/hugepages-2048kB/nr_hugepages
+
+
+https://fedorapeople.org/groups/virt/virtio-win/direct-downloads/archive-virtio/
+
+
+systemctl start hugetlb-gigantic-pages.service 
+
+
+    <disk type="block" device="disk">
+      <driver name="qemu" type="raw" cache="writeback"/>
+      <source dev="/dev/disk/by-id/ata-ST3000DM001-1CH166_Z1F3H2BA"/>
+      <target dev="hdd2" bus="virtio"/>
+      <address type="pci" domain="0x0000" bus="0x07" slot="0x00" function="0x0"/>
+    </disk>
+
+
+    echo 0000:0b:00.2 > /sys/bus/pci/devices/0000:0b:00.2/driver/unbind
+sudo echo 10de 1ad7 > /sys/bus/pci/drivers/vfio-pci/new_id
+
+
+
+dmesg | grep vfio
+
+
+
+egrep '^flags.*(vmx|svm)' /proc/cpuinfo
+
+
+
+git clone https://github.com/qemu/qemu.git
+$ cd qemu
+$ git checkout v3.0.0
+$ git submodule init
+$ git submodule update --recursive
+
+
+./configure --target-list=x86_64-softmmu
+
+
+    <controller type="pci" index="8" model="pcie-root-port">
+      <model name="pcie-root-port"/>
+      <target chassis="8" port="0xf"/>
+      <address type="pci" domain="0x0000" bus="0x00" slot="0x01" function="0x7"/>
+    </controller>
+    <controller type="pci" index="9" model="pcie-root-port">
+      <model name="pcie-root-port"/>
+      <target chassis="9" port="0x10"/>
+      <address type="pci" domain="0x0000" bus="0x00" slot="0x02" function="0x0" multifunction="on"/>
+    </controller>
+    <controller type="pci" index="10" model="pcie-root-port">
+      <model name="pcie-root-port"/>
+      <target chassis="10" port="0x11"/>
+      <address type="pci" domain="0x0000" bus="0x00" slot="0x02" function="0x1"/>
+    </controller>
+
+<network>
+  <name>default</name>
+  <uuid>21fb24f7-6734-495c-9a46-7b1bf6d9abb0</uuid>
+  <forward mode="nat"/>
+  <bridge name="virbr0" stp="on" delay="0"/>
+  <mac address="52:54:00:4d:e9:de"/>
+  <ip address="192.168.122.1" netmask="255.255.255.0">
+    <dhcp>
+      <range start="192.168.122.2" end="192.168.122.254"/>
+    </dhcp>
+  </ip>
+</network>
